@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DJVOX Support | OMEGA BRAIN</title>
+
+<style>
+:root{
+  --bg:#040712;
+  --panel:#071226;
+  --panel-hot:#082246;
+  --blue:#0055FF;
+  --neon:#00C7FF;
+  --magenta:#D11FFF;
+  --green:#14F294;
+  --amber:#FFA82E;
+  --text:#F7FBFF;
+  --sub:#B8D8E8;
+  --muted:#68889C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left,rgba(0,199,255,.18),transparent 32%),
+    radial-gradient(circle at top right,rgba(209,31,255,.16),transparent 28%),
+    radial-gradient(circle at 80% 86%,rgba(255,168,46,.12),transparent 24%),
+    linear-gradient(rgba(0,199,255,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,85,255,.070) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,auto,42px 42px,42px 42px;
+  line-height:1.8;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 0 38%,rgba(0,199,255,.08) 39%,transparent 43%),
+    linear-gradient(245deg,transparent 0 58%,rgba(209,31,255,.08) 59%,transparent 63%),
+    radial-gradient(ellipse at 14% 22%,rgba(20,242,148,.10) 0 7%,transparent 8%),
+    radial-gradient(ellipse at 90% 18%,rgba(255,168,46,.09) 0 5%,transparent 6%);
+  opacity:.9;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:auto;padding:18px}
+.shell{
+  position:relative;
+  border-radius:30px;
+  border:1px solid rgba(0,199,255,.34);
+  background:linear-gradient(145deg,rgba(7,18,38,.92),rgba(4,7,18,.96));
+  overflow:hidden;
+  box-shadow:0 26px 90px rgba(0,0,0,.48),0 0 54px rgba(0,199,255,.14);
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 34px;
+  border-bottom:1px solid rgba(0,199,255,.22);
+}
+.logo-title{
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:.14em;
+  color:var(--text);
+  text-shadow:0 0 18px rgba(0,199,255,.74),0 0 36px rgba(209,31,255,.34);
+}
+.logo-sub{color:var(--muted);font-size:11px;letter-spacing:.28em;font-weight:900}
+.links{display:flex;gap:28px;color:var(--sub);font-size:15px;font-weight:800}
+.hero{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  align-items:center;
+  gap:48px;
+  padding:56px 48px 66px;
+}
+.app-icon{
+  width:100%;
+  border-radius:48px;
+  box-shadow:0 24px 58px rgba(0,0,0,.45),0 0 34px rgba(0,199,255,.36),0 0 70px rgba(209,31,255,.22);
+}
+.icon-fallback{
+  width:100%;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border-radius:48px;
+  border:1px solid rgba(0,199,255,.45);
+  background:
+    radial-gradient(circle at 30% 24%,rgba(0,199,255,.40),transparent 31%),
+    linear-gradient(145deg,#071226,#16092A 55%,#041124);
+  box-shadow:0 24px 58px rgba(0,0,0,.42),0 0 48px rgba(0,199,255,.22);
+}
+.icon-fallback span{
+  color:var(--text);
+  font-size:102px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-shadow:0 0 24px rgba(0,199,255,.88),0 0 42px rgba(209,31,255,.48);
+}
+.center{text-align:center}
+.badge{
+  display:inline-block;
+  background:rgba(255,168,46,.12);
+  color:var(--amber);
+  font-weight:900;
+  padding:10px 24px;
+  border-radius:999px;
+  border:1px solid rgba(255,168,46,.28);
+  letter-spacing:.16em;
+  font-size:13px;
+  margin-bottom:22px;
+  box-shadow:0 0 24px rgba(255,168,46,.12);
+}
+h1{
+  font-size:clamp(70px,10vw,136px);
+  line-height:.9;
+  letter-spacing:.10em;
+  color:var(--text);
+  text-shadow:0 0 24px rgba(0,199,255,.76),0 0 52px rgba(209,31,255,.42);
+}
+.hero-sub{
+  margin-top:16px;
+  color:var(--neon);
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:.34em;
+}
+.lead{
+  max-width:790px;
+  margin:24px auto 0;
+  color:var(--sub);
+  font-size:21px;
+  line-height:1.9;
+}
+section{
+  margin:22px;
+  padding:28px;
+  border-radius:24px;
+  border:1px solid rgba(0,199,255,.22);
+  background:linear-gradient(145deg,rgba(8,34,70,.70),rgba(7,18,38,.72));
+  box-shadow:0 14px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04);
+}
+h2{
+  color:var(--neon);
+  margin-bottom:22px;
+  font-size:32px;
+  letter-spacing:.08em;
+  text-shadow:0 0 20px rgba(0,199,255,.35);
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:14px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card,.step{
+  border-radius:18px;
+  border:1px solid rgba(0,199,255,.20);
+  background:linear-gradient(145deg,rgba(4,7,18,.72),rgba(8,34,70,.58));
+  padding:20px;
+}
+.step{text-align:center}
+.num{
+  width:42px;height:42px;
+  margin:0 auto 12px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,var(--neon),var(--blue));
+  color:#020714;
+  font-weight:900;
+  box-shadow:0 0 22px rgba(0,199,255,.34);
+}
+.card h3,.step h3{
+  color:var(--amber);
+  margin-bottom:10px;
+  font-size:20px;
+  letter-spacing:.02em;
+}
+.card p,.step p,.notice{color:var(--sub)}
+.contact{
+  display:inline-block;
+  margin-top:18px;
+  padding:18px 28px;
+  border-radius:18px;
+  background:rgba(209,31,255,.10);
+  border:1px solid rgba(209,31,255,.30);
+  color:var(--text);
+  font-size:28px;
+  font-weight:900;
+  box-shadow:0 0 28px rgba(209,31,255,.16);
+  word-break:break-all;
+}
+.notice{margin-top:16px;line-height:1.9}
+footer{
+  padding:36px;
+  text-align:center;
+  color:var(--muted);
+  letter-spacing:.18em;
+  font-weight:800;
+}
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .app-icon,.icon-fallback{max-width:340px;margin:auto}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  nav{display:block;text-align:center}
+  .links{justify-content:center;flex-wrap:wrap;margin-top:16px}
+}
+@media(max-width:650px){
+  .wrap{padding:10px}
+  nav{padding:22px 18px}
+  .hero{padding:36px 20px 44px}
+  section{margin:14px;padding:20px}
+  .steps{grid-template-columns:1fr}
+  .links{gap:16px;font-size:13px}
+  .logo-title{font-size:34px}
+  .contact{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="shell">
+
+<nav>
+  <div>
+    <div class="logo-title">DJVOX</div>
+    <div class="logo-sub">HARMONIC ROUTE BUILDER</div>
+  </div>
+  <div class="links">
+    <span>How to Use</span>
+    <span>Features</span>
+    <span>FAQ</span>
+    <span>Privacy</span>
+    <span>Contact</span>
+    <a href="../">Japanese</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img class="app-icon" src="../app-icon.png" alt="DJVOX App Icon" onerror="this.replaceWith(document.getElementById('fallback-icon').content.cloneNode(true))">
+  <template id="fallback-icon"><div class="icon-fallback"><span>DV</span></div></template>
+
+  <div class="center">
+    <div class="badge">DJ KEY ROUTE SYSTEM</div>
+    <h1>DJVOX</h1>
+    <div class="hero-sub">OFFICIAL SUPPORT</div>
+    <p class="lead">
+      DJVOX is a harmonic mixing support app for DJs who want to choose the next track quickly with Camelot keys. Build a set route track by track using ENERGY UP, KEEP, DOWN, and SHIFT directions.
+    </p>
+  </div>
+</div>
+
+<section>
+<h2>HOW TO USE</h2>
+<div class="steps">
+  <div class="step"><div class="num">1</div><h3>Choose Track 1</h3><p>Select the Camelot key of the track currently playing.</p></div>
+  <div class="step"><div class="num">2</div><h3>Pick an Intent</h3><p>Choose UP, KEEP, DOWN, or SHIFT for the next move.</p></div>
+  <div class="step"><div class="num">3</div><h3>Check Options</h3><p>Review compatible key candidates and their mix direction.</p></div>
+  <div class="step"><div class="num">4</div><h3>Move Forward</h3><p>Select a candidate and continue the route from the next Track.</p></div>
+  <div class="step"><div class="num">5</div><h3>Save the Set</h3><p>Use SAVE SET to store your route and resume from history.</p></div>
+  <div class="step"><div class="num">6</div><h3>Use It Live</h3><p>Keep it close while preparing, practicing, or planning a DJ set.</p></div>
+</div>
+</section>
+
+<section>
+<h2>FEATURES</h2>
+<div class="grid">
+  <div class="card"><h3>CAMELOT ROUTE</h3><p>Check the next compatible key based on Camelot key relationships.</p></div>
+  <div class="card"><h3>INTENT FILTER</h3><p>Filter candidates by the DJ move you want: raise, keep, cool down, or shift the mood.</p></div>
+  <div class="card"><h3>TRACK FLOW</h3><p>Build your set step by step from Track 1 into the next tracks.</p></div>
+  <div class="card"><h3>SAVE SET</h3><p>Save created routes and reopen or continue them from history.</p></div>
+</div>
+</section>
+
+<section>
+<h2>FAQ</h2>
+<div class="grid">
+  <div class="card"><h3>Do I need to sign in?</h3><p>No. DJVOX can be used without login or account registration.</p></div>
+  <div class="card"><h3>Does the app record audio?</h3><p>No. DJVOX does not record, analyze, or upload audio.</p></div>
+  <div class="card"><h3>Do I need Camelot keys?</h3><p>DJVOX is based on Camelot notation. Check each track's key in your DJ software and enter it in the app.</p></div>
+  <div class="card"><h3>Can I use it for free?</h3><p>The free version lets you try route building up to 3 tracks. Continuing from Track 4 requires the Pro upgrade.</p></div>
+</div>
+</section>
+
+<section>
+<h2>CONTACT</h2>
+<p>For bug reports, content questions, and support requests, please contact:</p>
+<div class="contact">omegabrain.app@gmail.com</div>
+</section>
+
+<section>
+<h2>PRIVACY POLICY</h2>
+<p class="notice">
+DJVOX does not collect audio, images, location data, contacts, or account information inside the app. Login and account registration are not required. Information related to in-app purchases or App Store purchase processing may be handled through Apple's systems.
+</p>
+</section>
+
+<footer>© OMEGA BRAIN / DJVOX</footer>
+
+</div>
+</div>
+</body>
+</html>
